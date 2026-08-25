@@ -1,11 +1,11 @@
-        # go-bloomshard
+本项目为 Go 库/组件（含配套管理页）：可分片布隆过滤器管理与可视化，配套 bloomshardd。
 
-        可分片布隆过滤库组件 + bloomshardd 分片可视化页
+# go-bloomshard
 
 ## Build / Test
 
-        ```text
-        go build ./...
-        go test ./... -count=1
-        go run ./cmd/bloomshardd -addr :8244
-        ```
+```text
+go build ./...
+go test ./... -count=1
+go run ./cmd/bloomshardd -addr :8244
+```

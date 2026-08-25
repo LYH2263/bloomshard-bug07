@@ -41,7 +41,16 @@ func unmarshalShardData(p []byte) []uint64 {
 	if len(p) < 8 {
 		return nil
 	}
-	return make([]uint64, getU64(p[:8]))
+	n := getU64(p[:8])
+	need := 8 + int(n)*8
+	if len(p) < need {
+		return nil
+	}
+	out := make([]uint64, n)
+	for i := uint64(0); i < n; i++ {
+		out[i] = getU64(p[8+i*8 : 8+i*8+8])
+	}
+	return out
 }
 
 func getU64(b []byte) uint64 {

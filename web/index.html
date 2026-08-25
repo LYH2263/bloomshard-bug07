@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>bloomshard 分片台</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>bloomshard 布隆分片</h1>
+    <p id="health"></p>
+  </header>
+  <section class="panels">
+    <div class="panel">
+      <h2>分片列表</h2>
+      <button id="refresh">刷新</button>
+      <table id="shards">
+        <thead><tr><th>ID</th><th>Bits</th><th>Hash</th><th>Inserted</th><th>Fill</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>插入 / 探测</h2>
+      <input id="shardIn" placeholder="shard id"/>
+      <input id="keyIn" placeholder="key"/>
+      <button id="insertBtn">Insert</button>
+      <button id="containsBtn">Contains</button>
+      <pre id="probeOut"></pre>
+    </div>
+    <div class="panel">
+      <h2>分片合并</h2>
+      <input id="targetShard" placeholder="target shard"/>
+      <input id="sourceShard" placeholder="source shard"/>
+      <button id="mergeBtn">MergeShard</button>
+      <h3>估算</h3>
+      <button id="estimateBtn">Estimate</button>
+      <pre id="estimateOut"></pre>
+    </div>
+  </section>
+  <script src="/static/app.js"></script>
+</body>
+</html>
